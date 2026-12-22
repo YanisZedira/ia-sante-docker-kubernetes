@@ -322,7 +322,7 @@ par un commit de fusion `--no-ff`). Jusqu'Ã  la v1.0.0, toutes les fusions ont Ã
 ```mermaid
 flowchart LR
     FB[feature/*] -- push --> CI
-    FB -- merge --no-ff --> DEV[develop] -- push --> CI
+    FB -- merge --> DEV[develop] -- push --> CI
     DEV -- pull request --> MAIN[main]
     MAIN -- "git tag v1.0.0" --> REL
 

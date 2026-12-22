@@ -221,12 +221,12 @@ non root, `.dockerignore`) :
 | | back | front |
 | --- | --- | --- |
 | Étapes | `builder` (uv crée `/opt/venv`) → `dev` (outils de test, `--reload`) → `runtime` | `deps` (`npm ci`) → `dev` (Vite) → `build` (`npm run build`) → `runtime` |
-| Base finale | `python:3.13-slim` | `nginxinc/nginx-unprivileged:1.30-alpine` |
+| Base finale | `python:3.13-slim` | `nginx:1.30-alpine`, configurée sans root |
 | Utilisateur | `app` (uid 10001) | `nginx` (uid 101), port 8080 non privilégié |
 | Retiré de l'image finale | uv, compilateur, tests, **pip** | Node.js, `node_modules`, sources TypeScript |
 | HEALTHCHECK | `GET /health` en Python (pas de curl dans slim) | `wget /healthz` |
 | Taille (contenu) | **68,8 Mo** | **134 Mo**, dont 128 Mo de contenu servi (modèles 24 Mo, lame 72 Mo, moteur WebAssembly 32 Mo) |
-| Vulnérabilités HIGH/CRITICAL corrigibles (Trivy) | **0** | **0** |
+| Vulnérabilités HIGH/CRITICAL corrigibles (Trivy, 17/11/2026) | **0** | **0** |
 
 ---
 
@@ -440,6 +440,7 @@ Les captures sont reproductibles : `python scripts/captures.py http://127.0.0.1:
 | nginx résout l'adresse du back au démarrage et plante si le back n'existe pas encore | Résolveur DNS lu dans `/etc/resolv.conf` (`NGINX_ENTRYPOINT_LOCAL_RESOLVERS`) et `proxy_pass` avec variable ; nom complet `*.svc.cluster.local` sous Kubernetes |
 | nginx en lecture seule ne pouvait pas écrire sa configuration générée | `tmpfs` (Compose) et `emptyDir` (Kubernetes) appartenant à l'uid 101, seulement sur `/tmp` et `/etc/nginx/conf.d` |
 | Trivy : failles CRITICAL dans nginx 1.28 et dans le pip embarqué de l'image Python | nginx 1.30, mises à jour des paquets au build, pip retiré de l'image finale : 0 HIGH/CRITICAL corrigible |
+| Décembre 2026 : 4 nouvelles failles CRITICAL dans nginx 1.30.6, et l'image `nginx-unprivileged` pas encore reconstruite | Image officielle `nginx:1.30-alpine` (1.30.9), rendue non root dans le Dockerfile |
 | Swagger cassé derrière le préfixe `/api` | `ROOT_PATH=/api` dans la configuration (même principe que l'exemple du cours) |
 | Plus d'espace disque sur le poste Windows pour Docker Desktop | Construction et tests sur un serveur Linux ; kind fait tourner le cluster dans Docker, sans toucher aux autres services de la machine |
 

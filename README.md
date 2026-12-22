@@ -407,7 +407,7 @@ Les captures sont reproductibles : `python scripts/captures.py http://127.0.0.1:
 | Exigence (TP « Déploiement d'applications microservices ») | Où | Statut |
 | --- | --- | --- |
 | Dépôt Git hébergé sur GitHub | ce dépôt | ✅ |
-| Branches `main` (protégée), `develop`, `feature/*` fusionnées dans `develop` | historique Git, pull requests | ✅ |
+| Branches `main` (protégée), `develop`, `feature/*` fusionnées dans `develop` | historique Git (commits de fusion) | ✅ |
 | Historique de commits clair | `git log` | ✅ |
 | Un Dockerfile par microservice, multi-étapes, optimisé taille et sécurité | `back/Dockerfile`, `front/Dockerfile` | ✅ |
 | `.dockerignore` bien configuré | `back/.dockerignore`, `front/.dockerignore` | ✅ |

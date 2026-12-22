@@ -1,6 +1,6 @@
 [project]
 name = "ia-sante-back"
-version = "1.0.0"
+version = "1.0.1"
 description = "API du projet Cancer du sein et IA : catalogue des modeles, cas, sources et statistiques anonymes."
 requires-python = ">=3.13"
 dependencies = [

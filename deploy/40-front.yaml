@@ -28,7 +28,7 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101 # utilisateur nginx de l'image nginx-unprivileged
+        runAsUser: 101 # utilisateur nginx de l'image officielle
         runAsGroup: 101
         fsGroup: 101
         seccompProfile: { type: RuntimeDefault }

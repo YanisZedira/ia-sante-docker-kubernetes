@@ -24,10 +24,17 @@ COPY . .
 RUN npm run build
 
 # --- Étape 4 : image finale, nginx sans droits root (uid 101, port 8080) ---
-FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
+# Image officielle : reconstruite à chaque correctif nginx (nginx-unprivileged restait en 1.30.6, 4 failles CRITICAL)
+FROM nginx:1.30-alpine AS runtime
 # Correctifs de sécurité des paquets Alpine publiés depuis la construction de l'image de base (scan Trivy)
 USER root
 RUN apk upgrade --no-cache
+# Exécution sans root : pas de directive « user », PID et fichiers temporaires dans /tmp (seul dossier inscriptible)
+RUN sed -i -e '/^user /d' \
+      -e 's,^pid .*,pid /tmp/nginx.pid;,' \
+      -e '/^http {/a \    proxy_temp_path /tmp/proxy_temp;\n    client_body_temp_path /tmp/client_temp;\n    fastcgi_temp_path /tmp/fastcgi_temp;\n    uwsgi_temp_path /tmp/uwsgi_temp;\n    scgi_temp_path /tmp/scgi_temp;' \
+      /etc/nginx/nginx.conf && \
+    chown -R 101:101 /etc/nginx/conf.d /var/cache/nginx
 # Variables lues par le modèle nginx (remplacées au démarrage du conteneur)
 ENV BACK_URL=http://back:4000 \
     NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1

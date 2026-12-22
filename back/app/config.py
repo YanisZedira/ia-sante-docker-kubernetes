@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     database_url: str | None = None
 
     root_path: str = ""  # "/api" quand l'API est publiée derrière un préfixe
-    app_version: str = "1.0.0"
+    app_version: str = "1.0.1"
     log_level: str = "info"
 
     @property

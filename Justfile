@@ -4,7 +4,7 @@
 set shell := ["bash", "-c"]
 
 ns := "ia-sante"
-version := "1.0.0"
+version := "1.0.1"
 registry := "ghcr.io/yaniszedira"
 
 # Liste des recettes

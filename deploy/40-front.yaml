@@ -34,7 +34,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: web
-          image: ghcr.io/yaniszedira/ia-sante-front:1.0.0
+          image: ghcr.io/yaniszedira/ia-sante-front:1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

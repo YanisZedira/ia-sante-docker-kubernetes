@@ -245,9 +245,9 @@ just all       # cluster kind + images + metrics-server + déploiement
 kind create cluster --config kind-config.yaml
 
 # 2. Images construites puis chargées dans le nœud (imagePullPolicy: IfNotPresent, pas de registre nécessaire)
-docker build -t ghcr.io/yaniszedira/ia-sante-back:1.0.0  --target runtime back
-docker build -t ghcr.io/yaniszedira/ia-sante-front:1.0.0 --target runtime front
-kind load docker-image ghcr.io/yaniszedira/ia-sante-back:1.0.0 ghcr.io/yaniszedira/ia-sante-front:1.0.0 --name ia-sante
+docker build -t ghcr.io/yaniszedira/ia-sante-back:1.0.1  --target runtime back
+docker build -t ghcr.io/yaniszedira/ia-sante-front:1.0.1 --target runtime front
+kind load docker-image ghcr.io/yaniszedira/ia-sante-back:1.0.1 ghcr.io/yaniszedira/ia-sante-front:1.0.1 --name ia-sante
 
 # 3. Namespace puis Secret, créé en ligne de commande : le mot de passe n'est jamais écrit dans Git
 kubectl apply -f deploy/00-namespace.yaml
@@ -324,7 +324,7 @@ flowchart LR
     FB[feature/*] -- push --> CI
     FB -- merge --> DEV[develop] -- push --> CI
     DEV -- pull request --> MAIN[main]
-    MAIN -- "git tag v1.0.0" --> REL
+    MAIN -- "git tag v1.0.1" --> REL
 
     subgraph CI["ci.yml"]
         T1[ruff + pytest] --> D[docker compose build]
@@ -334,7 +334,7 @@ flowchart LR
     end
 
     subgraph REL["release.yml"]
-        P[build + push GHCR<br/>:1.0.0 et :latest] --> K[cluster kind éphémère<br/>kubectl apply -f deploy/]
+        P[build + push GHCR<br/>:1.0.1 et :latest] --> K[cluster kind éphémère<br/>kubectl apply -f deploy/]
         K --> V[verifier-k8s.sh]
         V --> PR[kubectl apply sur le cluster<br/>de production si KUBE_CONFIG]
     end
@@ -344,7 +344,7 @@ flowchart LR
   et build du front, validation des manifestes (kubeconform) et des Dockerfiles (hadolint), build des images, scan Trivy bloquant sur
   les failles CRITICAL corrigibles, puis démarrage réel de la stack Compose et tests de fumée.
 - **`release.yml`** (tag `vX.Y.Z` posé sur un commit de `main`, vérifié) : build et push des deux images vers **GitHub Container
-  Registry** (`ghcr.io/yaniszedira/ia-sante-back:1.0.0`...), puis **déploiement Kubernetes par `kubectl apply`** sur un cluster kind
+  Registry** (`ghcr.io/yaniszedira/ia-sante-back:1.0.1`...), puis **déploiement Kubernetes par `kubectl apply`** sur un cluster kind
   créé dans le runner, avec les images du registre, et exécution de `verifier-k8s.sh`. Si un secret `KUBE_CONFIG` (kubeconfig en base64)
   est ajouté au dépôt, le même `kubectl apply` part vers ce cluster de production.
 

@@ -47,7 +47,7 @@ spec:
             limits: { cpu: "50m", memory: "16Mi" }
       containers:
         - name: api
-          image: ghcr.io/yaniszedira/ia-sante-back:1.0.0
+          image: ghcr.io/yaniszedira/ia-sante-back:1.0.1
           # IfNotPresent : en local (kind), l'image chargée avec « kind load » est utilisée sans registre
           imagePullPolicy: IfNotPresent
           ports:

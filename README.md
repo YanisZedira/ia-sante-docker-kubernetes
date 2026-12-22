@@ -316,7 +316,8 @@ après suppression du pod PostgreSQL, l'auto-réparation et une mise à jour pro
 ## 6. CI/CD GitHub Actions
 
 Branches : `main` (protégée, production), `develop` (intégration), `feature/*` (une fonctionnalité chacune, fusionnée dans `develop`
-par pull request).
+par un commit de fusion `--no-ff`). Jusqu'à la v1.0.0, toutes les fusions ont été faites par `git merge`, sans pull request ; depuis,
+`develop` rejoint `main` par pull request.
 
 ```mermaid
 flowchart LR

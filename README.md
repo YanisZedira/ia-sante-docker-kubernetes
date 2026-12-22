@@ -316,12 +316,13 @@ après suppression du pod PostgreSQL, l'auto-réparation et une mise à jour pro
 ## 6. CI/CD GitHub Actions
 
 Branches : `main` (protégée, production), `develop` (intégration), `feature/*` (une fonctionnalité chacune, fusionnée dans `develop`
-par pull request).
+par un commit de fusion `--no-ff`). Jusqu'à la v1.0.0, toutes les fusions ont été faites par `git merge`, sans pull request ; depuis,
+`develop` rejoint `main` par pull request.
 
 ```mermaid
 flowchart LR
     FB[feature/*] -- push --> CI
-    FB -- pull request --> DEV[develop] -- push --> CI
+    FB -- merge --> DEV[develop] -- push --> CI
     DEV -- pull request --> MAIN[main]
     MAIN -- "git tag v1.0.0" --> REL
 
@@ -406,7 +407,7 @@ Les captures sont reproductibles : `python scripts/captures.py http://127.0.0.1:
 | Exigence (TP « Déploiement d'applications microservices ») | Où | Statut |
 | --- | --- | --- |
 | Dépôt Git hébergé sur GitHub | ce dépôt | ✅ |
-| Branches `main` (protégée), `develop`, `feature/*` fusionnées dans `develop` | historique Git, pull requests | ✅ |
+| Branches `main` (protégée), `develop`, `feature/*` fusionnées dans `develop` | historique Git (commits de fusion) | ✅ |
 | Historique de commits clair | `git log` | ✅ |
 | Un Dockerfile par microservice, multi-étapes, optimisé taille et sécurité | `back/Dockerfile`, `front/Dockerfile` | ✅ |
 | `.dockerignore` bien configuré | `back/.dockerignore`, `front/.dockerignore` | ✅ |
